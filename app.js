@@ -22,7 +22,7 @@ const replies = [
   { question:'Kuponları harada görüm?', keys:['kupon','mükafat','aksesuar'], answer:'Mükafatlar bölməsində sağlamlıq tərəfdaşlarının təklifləri və pet aksesuarları var.' }
 ];
 
-const assets = { logo: '', pet: '' };
+const petExpressions = ['idle', 'happy', 'focused'];
 const patientSamples = [
   {name:'Aylin Məmmədova', summary:'Son həftədə iki məşqdə çətinlik bildirilib. 7 gündən 5-də gündəlik qeyd var.', notes:['24 noyabr · Məşq tamamlandı', '25 noyabr · Məşq zamanı çətinlik', '27 noyabr · Məşq zamanı çətinlik']},
   {name:'Orxan Əliyev', summary:'Son 7 gündə 6 gündəlik qeyd var. Son iki qeyddə planın tamamlandığı bildirilib.', notes:['25 noyabr · Gündəlik qeyd əlavə edildi', '26 noyabr · Plan tamamlandı', '27 noyabr · Plan tamamlandı']}
@@ -32,6 +32,7 @@ const app = document.querySelector('#app');
 const modal = document.querySelector('#modal');
 const notice = document.querySelector('#notice');
 const state = {
+  petExpression: 0,
   role:'', page:'home', name:'', patient:0, place:0, filter:'Hamısı', analysis:'idle',
   tasks:['Fizioterapiya məşqini qeyd et · 09:00','Dərman qəbulunu qeyd et · 13:00','Ağıllı saat qeydlərinə bax · 18:00','Gündəlik vəziyyəti qeyd et · 20:00'],
   done:[true,false,false,false], notes:['25 noyabr · Yaxşı · Gəzinti tamamlandı.','26 noyabr · Orta · Məşq zamanı fasilə verdim.','27 noyabr · Yaxşı · Tapşırıqlar tamamlandı.'], visit:[], chat:[[true,'Bugünkü planım nədir?'],[false,'Müalicə planında məşq, gündəlik qeyd və ağıllı saat göstəriciləri var.']], stock:[['Elastik məşq bandı',12],['Soyuq kompres paketi',8],['Bel dəstəyi',0],['Soyuq və isti gel paketi',17],['Rəqəmsal termometr',23],['Bilək dəstəyi',5],['Ortopedik içlik',9]], equipped:false
@@ -48,13 +49,10 @@ function action(label, name, value = '', style = '') {
   return `<button type="button" class="btn ${style}" data-action="${name}" data-value="${value}">${label}</button>`;
 }
 
+
 function logo() {
-  const mark = assets.logo ? `<img src="${assets.logo}" alt="">` : '<b aria-hidden="true">✚</b>';
-  return `<a class="brand" href="#" data-action="exit">${mark}<span>VIA<small>SAĞLAMLIQ</small></span></a>`;
+  return '<a class="brand via-brand" href="#" data-action="exit" aria-label="VIA Sağlamlıq — ana səhifə"><span class="via-wordmark"><img src="via-logo.jpg" alt=""></span><small>SAĞLAMLIQ</small></a>';
 }
-
-
-
 
 function landing() {
   return `<header class="page top landing-top">${logo()}<nav aria-label="Ana səhifə"><a href="#roles">Panellər</a>${action('myGov-la giriş','demo','','ghost')}</nav></header>
@@ -106,7 +104,7 @@ function dashboard() {
 function overview() {
   if (state.role === 'patient') {
     return metrics([[state.done.filter(Boolean).length + ' / ' + state.tasks.length,'Bugünkü tapşırıq'],['72 bpm','Nəbz · saat demosu'],['7 s 20 dəq','Yuxu · saat demosu']])
-      + `<div class="grid">${card('Bu günün planı',taskRows())}${card('Virtual pet', petFigure() + action('Petlə yazış','nav','pet','soft'))}</div>`;
+      + `<div class="grid">${card('Bu günün planı',taskRows())}${card('Mənim petim', petFigure() + action('Petlə yazış','nav','pet','soft'))}</div>`;
   }
   if (state.role === 'doctor') {
     return metrics([[patientSamples.length,'Nümunə pasiyent'],[state.notes.length + 5,'Gündəlik qeyd'],[state.visit.length,'Demo görüş']])
@@ -133,15 +131,22 @@ function plan() {
     </form>`)}${card('Bu sessiyanın qeydləri',noteRows())}</div>`;
 }
 
+
 function petFigure() {
-  const picture = assets.pet ? `<img src="${assets.pet}" alt="VIA pet">` : '<span aria-hidden="true">•ᴗ•</span>';
-  return `<div class="pet ${assets.pet ? 'custom' : ''}">${picture}</div>${state.equipped ? '<p><span class="badge">☆ Dəniz ulduzu aktivdir</span></p>' : ''}`;
+  const expression=petExpressions[state.petExpression];
+  return `<div class="pulsi-stage">
+    <button type="button" class="pulsi-button" data-action="pet-expression" aria-label="Pulsinin ifadəsini dəyiş">
+      <span class="pulsi-sprite ${expression}" aria-hidden="true"></span>
+    </button>
+    <strong>Pulsi</strong>
+    ${state.equipped ? '<span class="badge">Dəniz ulduzu aktivdir</span>' : ''}
+  </div>`;
 }
 
 function pet() {
   const points = state.done.filter(Boolean).length * 10 + state.notes.length * 5;
-  return `<div class="grid">${card('Virtual pet',petFigure() + `<p>Səviyyə ${Math.floor(points/50)+1} · ${points} xal</p><progress class="progress" aria-label="Növbəti səviyyəyə irəliləyiş" value="${points%50}" max="50"></progress>`)}
-    ${card('Petlə söhbət',`<div class="chat" aria-live="polite"><p class="bubble">Salam! Plan, görüş və mükafatlar barədə məndən soruşa bilərsən.</p>${state.chat.map(([mine,text]) => `<p class="bubble ${mine ? 'mine' : ''}">${escapeHTML(text)}</p>`).join('')}</div>
+  return `<div class="grid">${card('Mənim petim',petFigure() + `<p>Səviyyə ${Math.floor(points/50)+1} · ${points} xal</p><progress class="progress" aria-label="Növbəti səviyyəyə irəliləyiş" value="${points%50}" max="50"></progress>`)}
+    ${card('Petlə söhbət',`<div class="chat" aria-live="polite"><p class="bubble">Salam, mən Pulsi! Plan, görüş və mükafatlar barədə məndən soruşa bilərsən.</p>${state.chat.map(([mine,text]) => `<p class="bubble ${mine ? 'mine' : ''}">${escapeHTML(text)}</p>`).join('')}</div>
     <div class="actions">${replies.map((reply,index) => action(reply.question,'prompt',index,'soft')).join('')}</div>
     <form class="form booked" data-form="chat"><label>Mesaj<input name="text" maxlength="250" required placeholder="Sualını yaz"></label><button class="btn">Göndər</button></form>`)}</div>`;
 }
@@ -386,6 +391,7 @@ function enter(role, name = '') {
 }
 
 function sendChat(text) {
+  state.petExpression = 1;
   const normalized = text.toLocaleLowerCase('az');
   const reply = replies.find(entry => entry.keys.some(key => normalized.includes(key)));
   state.chat.push([true,text],[false,reply?.answer || 'Bu sual üçün hazır cavabım yoxdur. Plan, pet, görüş və ya kuponlar barədə soruş.']);
@@ -432,6 +438,11 @@ document.addEventListener('click', event => {
       render();
       break;
     case 'coupon': showModal('Tərəfdaş kuponu','<p>Hərəkət Mərkəzi · Fizioterapiya aksesuarları üçün nümunə kupon.</p><strong>VIA-DEMO10</strong>'); break;
+    case 'pet-expression':
+      state.petExpression = (state.petExpression + 1) % petExpressions.length;
+      render();
+      app.querySelector('[data-action="pet-expression"]').focus({preventScroll:true});
+      break;
     case 'equip': state.equipped = !state.equipped; render(); break;
     case 'premium': showModal('Premium ailə paketi','<p>Bir paneldə ailə profilləri, xüsusi petlər və əlavə aksesuarlar.</p><span class="badge">Paket nümayişi</span>'); break;
     case 'stock': showModal('Stoku yenilə',`<form class="form" data-form="stock" data-index="${index}"><label>${state.stock[index][0]}<input name="qty" type="number" required min="0" max="9999" value="${state.stock[index][1]}"></label><button class="btn">Saxla</button></form>`); break;
@@ -471,7 +482,7 @@ document.addEventListener('submit', event => {
       modal.close(); render(); notify('Rezervasiya Görüşlər bölməsinə əlavə edildi.');
       break;
     }
-    case 'note': state.notes.push(get('mood') + (get('note') ? ' · ' + get('note') : '')); render(); notify('Qeyd əlavə olundu.'); break;
+    case 'note': state.petExpression = get('mood') === 'Çətinlik yaşadım' ? 2 : 1; state.notes.push(get('mood') + (get('note') ? ' · ' + get('note') : '')); render(); notify('Qeyd əlavə olundu.'); break;
     case 'chat': if (get('text')) sendChat(get('text')); break;
     case 'visit': state.visit.push({kind:get('kind'),date:get('date')}); render(); notify('Demo görüş əlavə olundu.'); break;
     case 'task': if (!get('task')) return; state.tasks.push(get('task')); state.done.push(false); render(); notify('Tapşırıq plana əlavə olundu.'); break;

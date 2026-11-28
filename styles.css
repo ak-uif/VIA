@@ -97,5 +97,4 @@ dialog:has(.profile-form){width:min(690px,calc(100% - 28px))}
 .brand.via-brand{display:inline-grid;justify-items:start;align-content:center;gap:4px;padding:3px 0;width:max-content}
 .via-wordmark{position:relative;display:block;width:86px;aspect-ratio:427/202;overflow:hidden}
 .brand .via-wordmark img{position:absolute;display:block;width:122.95%;height:auto;max-width:none;left:-14.05%;top:-34.65%}
-.via-brand small{font-size:9px;font-weight:750;letter-spacing:.14em}
-.side .via-brand{padding-left:10px}
+.side .via-brand{align-self:center;padding-left:0}

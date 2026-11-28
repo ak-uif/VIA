@@ -51,7 +51,7 @@ function action(label, name, value = '', style = '') {
 
 
 function logo() {
-  return '<a class="brand via-brand" href="#" data-action="exit" aria-label="VIA Sağlamlıq — ana səhifə"><span class="via-wordmark"><img src="via-logo.jpg" alt=""></span><small>SAĞLAMLIQ</small></a>';
+  return '<a class="brand via-brand" href="#" data-action="exit" aria-label="VIA Sağlamlıq — ana səhifə"><span class="via-wordmark"><img src="via-logo.jpg" alt=""></span></a>';
 }
 
 function landing() {

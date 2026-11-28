@@ -8,13 +8,13 @@ VIA həkim görüşləri arasındakı müalicə planını, gündəlik pasiyent q
 
 ## Demo ssenarisi
 
-1. **Demo ilə daxil ol** düyməsi ilə pasiyent, həkim və ya aptek panelinə keç.
+1. **myGov-la giriş** düyməsində nümunə formadan istifadə edərək pasiyent, həkim və ya aptek panelinə keç.
 2. Həkim panelində Aylin üçün tapşırıq əlavə et. Pasiyent roluna keç, tapşırığı işarələ və gündəlik qeyd əlavə et.
 3. Pet çatında hazır suallardan istifadə et və ya özün yaz. Cavablar mövzuya uyğun hazır mətnlərdən seçilir.
 4. Həkim panelinə qayıt. Qeydlərə bax və **AI ilə analiz et** düyməsini sına. Təxminən 5 saniyə sonra seçilmiş pasiyent üçün hazır xülasə görünür.
-5. Görüşlərdə üzbəüz və ya telefon seçimini sına. Aptekdə məhsul stokunu dəyiş. Xəritədə klinika, aptek və əməkdaş məntəqələrini seç.
+5. Görüşlərdə üzbəüz və ya telefon seçimini sına. Aptekdə məhsul stokunu dəyiş. Bakı xəritəsində beş məntəqədən birini seç. Klinikada həkim və boş saat seçərək görüşü rezerv et. Yeni rezervasiya pasiyent və həkim panellərində Görüşlər bölməsində görünür.
 
-Həkim qeydiyyatında klinika adı və **VIA2026** demo kodu tələb olunur. Xəritə OpenStreetMap vasitəsilə göstərilir və internet bağlantısından istifadə edir. Kuponlar pasiyent panelində tərəfdaş təklifi kimi göstərilir.
+Həkim qeydiyyatında klinika adı və **VIA2026** demo kodu tələb olunur. Xəritə Bakı rayonlarının sxematik təsviridir və yerli demo məlumatları ilə işləyir. myGov adı demo giriş düyməsində istifadə olunur; həqiqi myGov bağlantısı yoxdur. Giriş formasındakı sahələr Profil bölməsində baxmaq və redaktə etmək üçün saxlanılır. Kuponlar pasiyent panelində tərəfdaş təklifi kimi göstərilir.
 
 ## Fayllar
 

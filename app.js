@@ -1,12 +1,13 @@
 'use strict';
 
 const roles = {
-  patient: { name: 'Pasiyent', icon: '♡', description: 'Planını izlə, gündəlik qeyd apar və petini inkişaf etdir.', person: 'Aylin', menus: ['home','plan','pet','visit','map','offers'] },
-  doctor: { name: 'Həkim', icon: '✚', description: 'Pasiyent qeydlərinə bax, plan hazırla və AI xülasəsini yoxla.', person: 'Dr. Nigar', menus: ['home','people','ai','visit','map'] },
-  pharmacy: { name: 'Aptek', icon: '▤', description: 'Məhsul stokunu və filial məlumatlarını idarə et.', person: 'VIA Aptek', menus: ['home','stock','customers','map'] }
+  patient: { name: 'Pasiyent', icon: '♡', description: 'Planını izlə, gündəlik qeyd apar və petini inkişaf etdir.', person: 'Aylin', menus: ['home','plan','pet','visit','map','offers','notifications'] },
+  doctor: { name: 'Həkim', icon: '✚', description: 'Pasiyent qeydlərinə bax, plan hazırla və AI xülasəsini yoxla.', person: 'Dr. Nigar', menus: ['home','people','ai','visit','map','notifications'] },
+  pharmacy: { name: 'Aptek', icon: '▤', description: 'Məhsul stokunu və filial məlumatlarını idarə et.', person: 'VIA Aptek', menus: ['home','stock','customers','map','notifications'] }
 };
 
 const menus = {
+  notifications:['','Bildirişlər'],
   customers:['','Müştərilər'],profile:['','Profil'], home:['⌂','İcmal'], plan:['✓','Müalicə planı'], pet:['','Mənim petim'], visit:['◷','Görüşlər'],
   map:['⌖','Xəritə'], offers:['☆','Mükafatlar'], people:['♙','Pasiyentlər'],
   ai:['','Qeydlərin xülasəsi'], stock:['▤','Məhsullar']
@@ -54,20 +55,32 @@ function logo() {
 
 
 
-function landing() {
-  return `<header class="page top">${logo()}${action('Qeydiyyat','register','patient','ghost')}</header>
-  <main class="page">
-    <section class="hero"><div><p class="hero-label">VIA Sağlamlıq</p><h1>Sağlamlıq görüşlərini idarə et</h1><p>Müalicə planına bax, klinikaların boş saatlarını tap və görüşünü rezerv et.</p><div class="demo-stack">${action("myGov-la giriş " + icon("arrow"),"demo","","inverse")}<button class="text-button" data-action="register" data-value="patient">Qeydiyyatdan keç</button></div></div><div class="preview"><div class="preview-title"><span class="icon">${icon("visit")}</span><div><p>Pasiyent hesabı</p><h2>Yaxın görüşlər</h2></div></div><div class="preview-row"><time>02 <small>DEK</small></time><div><strong>Fizioterapiya</strong><p>Nigar Həsənova · VIA Fizioterapiya</p></div><span class="badge">10:30</span></div><div class="preview-row"><time>04 <small>DEK</small></time><div><strong>Ailə həkimi</strong><p>Ləman Quliyeva · Sahil Tibb Mərkəzi</p></div><span class="badge">14:00</span></div></div></section>
 
-    <section class="section" aria-labelledby="roles">
-      <h2 id="roles">Rolunu seç</h2>
-      <p>Hər rol üçün ayrıca iş sahəsi.</p>
-      <div class="cards">${Object.entries(roles).map(([key,role]) => `<article class="card"><span class="icon" aria-hidden="true">${icon(roleIcons[key])}</span><h3>${role.name}</h3><p>${role.description}</p><div class="actions">${action('myGov-la giriş','login',key,'soft')}${action('Qeydiyyat','register',key,'ghost')}</div></article>`).join('')}</div>
+function landing() {
+  return `<header class="page top landing-top">${logo()}<nav aria-label="Ana səhifə"><a href="#roles">Panellər</a>${action('myGov-la giriş','demo','','ghost')}</nav></header>
+  <main class="page home-page">
+    <section class="home-intro" aria-labelledby="home-title">
+      <div class="home-copy">
+        <h1 id="home-title">Həkim tap,<br>görüş vaxtını seç</h1>
+        <p>Klinikalara xəritədə bax, həkimlərin boş saatlarını müqayisə et və görüşünü rezerv et.</p>
+        <div class="actions">${action('myGov-la giriş ' + icon('arrow'),'demo')}${action('Qeydiyyatdan keç','register','patient','ghost')}</div>
+      </div>
+      <section class="home-map" aria-labelledby="home-map-title">
+        <div class="home-map-head"><span class="icon">${icon('map')}</span><div><h2 id="home-map-title">Bakı üzrə məntəqələr</h2><p>Klinika, aptek və sağlamlıq tərəfdaşları</p></div></div>
+        <div class="home-map-art">
+          ${mapArtwork()}
+          ${[0,1,2].map(index=>{const clinic=clinicDirectory[index];return `<button class="map-pin" style="--x:${clinic.x}%;--y:${clinic.y}%" data-action="preview-map" data-value="${index}" aria-label="Xəritədə ${clinic.name}">${icon('doctor')}</button>`;}).join('')}
+        </div>
+        <div class="home-map-foot"><span><strong>9 məntəqə</strong> · Bakı</span>${action('Xəritəyə bax ' + icon('arrow'),'preview-map','0','soft')}</div>
+      </section>
+    </section>
+    <section class="section roles-section" id="roles" aria-labelledby="roles-title">
+      <h2 id="roles-title">Panellər</h2>
+      <div class="cards">${Object.entries(roles).map(([key,role]) => `<article class="card role-card"><span class="icon">${icon(roleIcons[key])}</span><div><h3>${role.name}</h3><p>${role.description}</p>${action('Panelə keç ' + icon('arrow'),'login',key,'soft')}</div></article>`).join('')}</div>
     </section>
     <footer class="foot">VIA · Sağlamlıq prototipi · Nümunə məlumatlar</footer>
   </main>`;
 }
-
 function card(title, contents) {
   return `<section class="card"><h2>${title}</h2>${contents}</section>`;
 }
@@ -80,7 +93,7 @@ function dashboard() {
   const role = roles[state.role];
   const title = state.page === 'home' ? `Salam, ${escapeHTML(profiles[state.role].name)}` : menus[state.page][1];
   return `<div class="shell"><aside class="side">${logo()}
-    <nav aria-label="Panel menyusu">${role.menus.map(key => `<button class="nav" type="button" data-action="nav" data-value="${key}" ${key === state.page ? 'aria-current="page"' : ''}>${icon(key)}${menus[key][1]}</button>`).join('')}</nav>
+    <nav aria-label="Panel menyusu">${role.menus.map(key => `<button class="nav" type="button" data-action="nav" data-value="${key}" ${key === state.page ? 'aria-current="page"' : ''}>${icon(key)}${menus[key][1]}${key === "notifications" ? unreadBadge(state.role) : ""}</button>`).join('')}</nav>
     <div class="side-account"><button class="nav profile-nav" data-action="nav" data-value="profile" ${state.page==="profile" ? 'aria-current="page"' : ""}>${icon("profile")} Profil</button></div></aside>
     <main class="workspace">
       <div class="panel-top"><p><strong>${role.name} paneli</strong> </p>
@@ -187,6 +200,7 @@ const icons = {
   doctor:'<path d="M4 3v6a5 5 0 0 0 10 0V3m-10 0h2m6 0h2m-5 11v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="3"/>',
   profile:'<circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/>',
   customers:'<circle cx="9" cy="7" r="3"/><path d="M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m1-8h5m-2.5-2.5v5"/>',
+  notifications:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9zm-8 12a2 2 0 0 0 4 0"/>',
   arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>'
 };
 function icon(key) {
@@ -231,7 +245,11 @@ const clinicDirectory = [
   {name:'Sahil Tibb Mərkəzi',type:'Klinika',area:'Səbail',x:45,y:65,doctors:['Ləman Quliyeva|Ailə həkimi','Kamran Əliyev|Nevroloq']},
   {name:'Xətai Reabilitasiya',type:'Klinika',area:'Xətai',x:77,y:41,doctors:['Aysel İsmayılova|Fizioterapevt','Tural Məlikov|Ortoped']},
   {name:'VIA Aptek',type:'Aptek',area:'Sahil',x:61,y:57,detail:'Sahil filialı · Hər gün 09:00–21:00'},
-  {name:'Hərəkət Mərkəzi',type:'Əməkdaş',area:'Nərimanov',x:59,y:22,detail:'Reabilitasiya aksesuarları · 10:00–19:00'}
+{name:'Hərəkət Mərkəzi',type:'Əməkdaş',area:'Nərimanov',x:62,y:20,detail:'Reabilitasiya aksesuarları · 10:00–19:00'},
+  {name:'Şəfa Aptek',type:'Aptek',area:'Nəsimi',x:16,y:42,detail:'28 May filialı · Hər gün 08:00–22:00'},
+  {name:'Xətai Aptek',type:'Aptek',area:'Xətai',x:88,y:23,detail:'Xətai filialı · Hər gün 09:00–23:00'},
+  {name:'Sağlam Addım',type:'Əməkdaş',area:'Yasamal',x:22,y:61,detail:'Ortopedik məhsullar · Bazar ertəsi–şənbə 10:00–19:00'},
+  {name:'Aktiv Həyat Mərkəzi',type:'Əməkdaş',area:'Nəsimi',x:42,y:17,detail:'Məşq avadanlığı · Hər gün 09:00–20:00'}
 ];
 const hours = ['09:30','11:00','14:30'];
 state.visit.push({kind:'Üzbəüz',date:nextDate(4)+'T10:30',clinic:'VIA Fizioterapiya',doctor:'Nigar Həsənova',status:'Təsdiqlənib'},{kind:'Telefon zəngi',date:nextDate(-5)+'T14:00',clinic:'Sahil Tibb Mərkəzi',doctor:'Ləman Quliyeva',status:'Keçirilib'},{kind:'Üzbəüz',date:nextDate(-12)+'T11:00',clinic:'Xətai Reabilitasiya',doctor:'Aysel İsmayılova',status:'Keçirilib'});
@@ -248,7 +266,7 @@ function mapArtwork() {
   <path d="M29 35 144 16l53 81-99 50ZM306 100l54-43 48 35-39 70ZM489 43l119-27 23 66-97 34ZM104 242l68-37 50 68-66 44Z" fill="#d4e6d6"/>
   <path d="M700 218c-150-27-111 68-264 81S284 359 252 400h448Z" fill="#bfdee8"/>
   <g fill="none" stroke="#fff" stroke-width="6"><path d="M0 94c154 41 275-16 421-44S582 37 700 80"/><path d="M0 205c182 6 223-85 350-62s240 32 350 5"/><path d="M0 300c115 13 258-92 374-84s236 30 326-55"/><path d="M50 0c53 134 175 167 219 400M229 0c23 119 109 199 144 326M376 0c4 85 78 158 116 285M535 0c-21 83 29 140 76 234"/></g>
-  <g fill="#526f70" font-size="13" font-family="system-ui" font-weight="650"><text x="76" y="182">NƏSİMİ</text><text x="408" y="51">NƏRİMANOV</text><text x="560" y="134">XƏTAİ</text><text x="222" y="321">SƏBAİL</text><text x="547" y="354" fill="#37677c">XƏZƏR DƏNİZİ</text></g></svg>`;
+  <g fill="#526f70" font-size="13" font-family="system-ui" font-weight="650"><text x="76" y="112">NƏSİMİ</text><text x="51" y="302">YASAMAL</text><text x="408" y="51">NƏRİMANOV</text><text x="560" y="134">XƏTAİ</text><text x="222" y="321">SƏBAİL</text><text x="547" y="354" fill="#37677c">XƏZƏR DƏNİZİ</text></g></svg>`;
 }
 function directoryMap() {
   const place = clinicDirectory[state.place];
@@ -282,7 +300,46 @@ function bookSlot(value) {
   <button class="btn">Rezervasiyanı saxla</button></form>`);
 }
 
-const panels = {home:overview,plan,pet,visit:visits,map:directoryMap,profile,customers,offers,people,ai,stock:() => card('Məhsul siyahısı',stockRows())};
+
+const roleNotices = {
+  patient:[
+    {title:'Yaxınlaşan görüş',detail:'Nigar Həsənova · VIA Fizioterapiya · 10:30',target:'visit',time:'Bu gün'},
+    {title:'Gündəlik plan yenilənib',detail:'Axşam vəziyyətini 20:00-da qeyd et.',target:'plan',time:'Bu gün'},
+    {title:'Tərəfdaş kuponu açılıb',detail:'Hərəkət Mərkəzində seçilmiş aksesuarlar üçün 10% endirim.',target:'offers',time:'Dünən',read:true}
+  ],
+  doctor:[
+    {title:'Gündəlik qeyd daxil olub',detail:'Aylin Məmmədova son məşq nəticəsini qeyd edib.',target:'people',time:'Bu gün'},
+    {title:'Üzbəüz görüş təsdiqlənib',detail:'VIA Fizioterapiya · 10:30',target:'visit',time:'Bu gün'},
+    {title:'Həftəlik qeydlər hazırdır',detail:'Pasiyentin son yeddi gündəki qeydlərinə bax.',target:'ai',time:'Dünən',read:true}
+  ],
+  pharmacy:[
+    {title:'Stok bitib',detail:'Sahil filialı · Bel dəstəyi · 0 ədəd',target:'stock',time:'Bu gün'},
+    {title:'Sifariş hazırdır',detail:'Sifariş #1051 · Soyuq kompres paketi',target:'customers',time:'Bu gün'},
+    {title:'Sifariş təhvil verilib',detail:'Sifariş #1042 · Elastik məşq bandı',target:'customers',time:'Dünən',read:true}
+  ]
+};
+
+function addNotice(role,title,detail,target) {
+  roleNotices[role].unshift({title,detail,target,time:'İndicə'});
+}
+
+function unreadBadge(role) {
+  const count=roleNotices[role].filter(item=>!item.read).length;
+  return count ? `<span class="nav-count" aria-label="${count} oxunmamış">${count}</span>` : '';
+}
+
+function notifications() {
+  const list=roleNotices[state.role];
+  return card('Son bildirişlər',`
+    <div class="notice-toolbar"><p>${list.filter(item=>!item.read).length} oxunmamış</p>
+    ${list.some(item=>!item.read) ? action('Hamısını oxunmuş et','read-all','','ghost') : ''}</div>
+    ${list.map((item,index)=>`<article class="row notice-item ${item.read ? '' : 'unread'}">
+      <span class="icon">${icon(item.target)}</span><div class="notice-message"><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.detail)}</small><small>${item.time}</small></div>
+      <div class="actions">${action('Bax','open-notice',index,'soft')}${item.read ? '' : action('Oxunmuş et','read-notice',index,'ghost')}</div>
+    </article>`).join('')}`);
+}
+
+const panels = {home:overview,plan,pet,visit:visits,map:directoryMap,profile,customers,notifications,offers,people,ai,stock:() => card('Məhsul siyahısı',stockRows())};
 
 function render(focus = false) {
   app.innerHTML = state.role ? dashboard() : landing();
@@ -346,6 +403,10 @@ document.addEventListener('click', event => {
     case 'exit': enter(''); break;
     case 'close': modal.close(); break;
     case 'demo': showModal('myGov-la giriş','<p>Davam etmək üçün rolunu seç.</p>' + selectRoles('login')); break;
+    case 'preview-map': enter('patient'); Object.assign(state,{page:'map',place:index}); render(true); break;
+    case 'read-all': roleNotices[state.role].forEach(item => {item.read=true;}); render(true); break;
+    case 'open-notice': { const item=roleNotices[state.role][index]; item.read=true; state.page=item.target; render(true); break; }
+    case 'read-notice': roleNotices[state.role][index].read=true; render(true); break;
     case 'login': register(value,true); break;
     case 'register': register(value); break;
     case 'enter': enter(value); break;
@@ -405,6 +466,8 @@ document.addEventListener('submit', event => {
       const date=nextDate(doctorIndex+1)+'T'+hours[hourIndex];
       if (state.visit.some(item=>item.clinic===clinic.name && item.doctor===doctor && item.date===date)) return;
       state.visit.push({kind:get('kind'),date,clinic:clinic.name,doctor,patient:get('patient'),phone:get('phone'),status:'Təsdiqlənib'});
+      addNotice('patient','Görüş təsdiqləndi',clinic.name + ' · ' + doctor + ' · ' + date.replace('T',' / '),'visit');
+      addNotice('doctor','Yeni görüş rezervasiyası',get('patient') + ' · ' + clinic.name + ' · ' + date.replace('T',' / '),'visit');
       modal.close(); render(); notify('Rezervasiya Görüşlər bölməsinə əlavə edildi.');
       break;
     }

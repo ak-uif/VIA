@@ -50,3 +50,33 @@ dialog:has(.profile-form){width:min(690px,calc(100% - 28px))}
 @media(max-width:1050px){.directory{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:850px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:12px 16px;gap:8px}.side-account{margin-top:0;padding-top:7px}.profile-nav{width:auto}.nav{min-height:38px;padding:8px}.side nav{gap:5px}}
 @media(max-width:640px){.hero{min-height:0;gap:26px;padding:23px}.hero h1{font-size:40px}.preview{padding:14px}.preview-row{gap:8px}.preview-row p{font-size:12px}.profile-form{grid-template-columns:1fr}.metric strong{font-size:21px}.metric p{font-size:12px}.map-board{height:280px}.location-list{grid-template-columns:1fr}}
+
+/* Landing page */
+.landing-top{border-bottom:1px solid var(--line)}
+.landing-top nav{display:flex;align-items:center;gap:22px}
+.landing-top nav>a{font-weight:650;text-decoration:none;color:var(--muted)}
+.landing-top nav>a:hover{text-decoration:underline}
+.home-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(24px,6vw,88px);padding:clamp(30px,5.5vw,78px) 0 clamp(24px,4vw,54px)}
+.home-copy h1{font-size:clamp(40px,5.5vw,72px);font-weight:800;letter-spacing:-.065em;line-height:1.03;margin:0 0 19px}
+.home-copy p{max-width:425px;font-size:clamp(16px,2vw,19px);margin-bottom:24px}
+.home-copy .btn{padding-inline:16px}.home-map{overflow:hidden;background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 9px 22px #00567a0e}
+.home-map-head,.home-map-foot{display:flex;align-items:center;gap:13px;padding:14px 16px}
+.home-map-head h2{margin:0 0 4px;font-size:19px}.home-map-head p{margin:0;font-size:13px}
+.home-map-art{height:clamp(155px,21vw,265px);position:relative;isolation:isolate;background:#eaf0ec;border-block:1px solid var(--line)}
+.home-map-foot{justify-content:space-between;font-size:13px;color:var(--muted)}
+.home-map-foot strong{color:var(--ink)}.home-map-foot .btn{min-height:37px;padding:6px 10px}
+.home-map .map-pin{width:37px;height:37px}.home-map .map-pin .ui-icon{width:18px;height:18px}
+.roles-section{border-top:1px solid var(--line);padding-top:24px}
+.roles-section h2{font-size:24px;margin:0 0 13px}
+.cards>.role-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;padding:15px}
+.role-card h3{margin:4px 0 6px;font-size:19px}.role-card p{font-size:14px;margin-bottom:12px}
+.role-card .btn{font-size:13px;min-height:36px;padding:6px 10px}
+.nav .nav-count{margin-left:auto;width:auto;min-width:21px;padding:2px 5px;text-align:center;border-radius:7px;background:var(--blue);color:white;font-size:11px;line-height:1.5}
+.notice-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 13px}
+.notice-toolbar p{margin:0}.notice-item{justify-content:flex-start;align-items:flex-start;flex-wrap:nowrap;padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.notice-item:last-child{border:1px solid var(--line);margin-bottom:0}
+.notice-item.unread{background:#edf8f7;border-color:#c7e4e2}
+.notice-message{flex:1;min-width:0;overflow-wrap:anywhere}.notice-item .actions{justify-content:flex-end}
+.notice-item .btn{font-size:13px;min-height:36px;padding:6px 9px}
+@media(max-width:850px){.nav .nav-count{margin-left:0}.home-intro{gap:22px}}
+@media(max-width:640px){.home-intro{grid-template-columns:1fr}.landing-top nav{gap:10px}.landing-top nav>a{font-size:13px}.landing-top nav .btn{font-size:13px;padding:7px 9px}.home-copy h1{font-size:44px}.notice-item{flex-wrap:wrap}.notice-item .actions{margin-left:57px;justify-content:flex-start}.map-pin{width:34px;height:34px}}

@@ -135,10 +135,10 @@ function plan() {
 function petFigure() {
   const expression=petExpressions[state.petExpression];
   return `<div class="pulsi-stage">
-    <button type="button" class="pulsi-button" data-action="pet-expression" aria-label="Pulsinin ifadəsini dəyiş">
+    <button type="button" class="pulsi-button" data-action="pet-expression" aria-label="PAL-ın ifadəsini dəyiş">
       <span class="pulsi-sprite ${expression}" aria-hidden="true"></span>
     </button>
-    <strong>Pulsi</strong>
+    <strong>PAL</strong>
     ${state.equipped ? '<span class="badge">Dəniz ulduzu aktivdir</span>' : ''}
   </div>`;
 }
@@ -146,7 +146,7 @@ function petFigure() {
 function pet() {
   const points = state.done.filter(Boolean).length * 10 + state.notes.length * 5;
   return `<div class="grid">${card('Mənim petim',petFigure() + `<p>Səviyyə ${Math.floor(points/50)+1} · ${points} xal</p><progress class="progress" aria-label="Növbəti səviyyəyə irəliləyiş" value="${points%50}" max="50"></progress>`)}
-    ${card('Petlə söhbət',`<div class="chat" aria-live="polite"><p class="bubble">Salam, mən Pulsi! Plan, görüş və mükafatlar barədə məndən soruşa bilərsən.</p>${state.chat.map(([mine,text]) => `<p class="bubble ${mine ? 'mine' : ''}">${escapeHTML(text)}</p>`).join('')}</div>
+    ${card('Petlə söhbət',`<div class="chat" aria-live="polite"><p class="bubble">Salam, mən PAL! Plan, görüş və mükafatlar barədə məndən soruşa bilərsən.</p>${state.chat.map(([mine,text]) => `<p class="bubble ${mine ? 'mine' : ''}">${escapeHTML(text)}</p>`).join('')}</div>
     <div class="actions">${replies.map((reply,index) => action(reply.question,'prompt',index,'soft')).join('')}</div>
     <form class="form booked" data-form="chat"><label>Mesaj<input name="text" maxlength="250" required placeholder="Sualını yaz"></label><button class="btn">Göndər</button></form>`)}</div>`;
 }

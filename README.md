@@ -24,6 +24,6 @@ Hər rolda Bildirişlər bölməsi var. Yeni rezervasiya pasiyent və həkim ü�
 - `styles.css`: responsiv görünüş və animasiyalar. Əsas rənglər ağ, `#3ab8b4` və `#00567a`-dır.
 - `app.js`: panellər, nümunə məlumatlar, demo ssenariləri və hazır çat cavabları.
 
-Pulsi obrazı `pulsi.png` faylındakı üç ifadədən istifadə edir. Petin üzərinə klikləyəndə ifadəsi dəyişir. VIA loqosu `via-logo.jpg` faylındadır və ana səhifədə, eləcə də panel menyularında göstərilir. Hazır pet cavabları `replies` siyahısında dəyişdirilir.
+PAL obrazı `pulsi.png` faylındakı üç ifadədən istifadə edir. Petin üzərinə klikləyəndə ifadəsi dəyişir. VIA loqosu `via-logo.jpg` faylındadır və ana səhifədə, eləcə də panel menyularında göstərilir. Hazır pet cavabları `replies` siyahısında dəyişdirilir.
 
 Prototip HTML, CSS və JavaScript ilə işləyir. Backend, real autentifikasiya, AI, ağıllı saat inteqrasiyası və ödəniş yoxdur. Sessiya dəyişiklikləri səhifə yenilənəndə sıfırlanır. Məlumatlar demo üçündür.
